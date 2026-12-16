@@ -1,13 +1,19 @@
-# Hebraico Bíblico — Curso do básico ao avançado
+# Hebraico Bíblico — do básico ao avançado
 
-Plataforma de estudos independente, responsiva e acessível pelo navegador.
+Plataforma pessoal de estudos, responsiva e acessível pelo navegador do celular.
+
+## Recursos
+- Curso progressivo com 48 aulas.
+- Testes rápidos por aula e avaliações por módulo.
+- Avaliação final interativa.
+- Painel pessoal de progresso e notas.
+- Certificado pessoal em PDF após concluir as 48 aulas e obter pelo menos 70% na avaliação final.
+- Cópia de segurança local para exportar e restaurar o progresso.
+
+## Uso pessoal
+Não há cadastro de alunos nem banco de dados. O progresso fica salvo no armazenamento local do navegador e neste aparelho. Evite a navegação anônima e baixe backups periódicos.
+
+**Privacidade:** o endereço publicado pelo GitHub Pages é público; este projeto não implementa controle de acesso. O certificado é um registro pessoal e não equivale a diploma oficial.
 
 ## Publicação
-
-Este repositório usa GitHub Actions para publicar o conteúdo estático no GitHub Pages. Em **Settings → Pages**, selecione **GitHub Actions** como fonte de publicação. O workflow é executado a cada atualização da branch `main`.
-
-## Área do aluno e certificados
-
-O projeto inclui login Supabase, sincronização individual do progresso, testes por aula e módulo e avaliação final. Para ativar o login e os certificados, siga o arquivo [SUPABASE_SETUP.md](SUPABASE_SETUP.md), execute [supabase/schema.sql](supabase/schema.sql) uma vez no projeto Supabase compartilhado e preencha `supabase-config.js` com o Project URL e a Publishable/anon key pública.
-
-O certificado exige a conclusão das 48 aulas e nota mínima de 70% na avaliação final. É emitido pela plataforma independente e não equivale a diploma oficial.
+O GitHub Actions publica automaticamente o conteúdo estático no GitHub Pages.
