@@ -27,6 +27,12 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Validate JavaScript
+        run: |
+          node --check platform.js
+          node --check course-adapter.js
+          node --check hebrew-assessments.js
+          node --check supabase-config.js
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
