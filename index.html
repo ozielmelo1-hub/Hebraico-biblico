@@ -11,6 +11,7 @@
 @media(max-width:950px){.sidebar{width:220px}.main{margin-left:220px}.content{padding:24px 22px}.lesson-layout{grid-template-columns:250px 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.sidebar{display:none}.main{margin-left:0}.topbar{height:60px;padding:0 15px}.mobile-brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--navy);font-size:13px}.mobile-brand span{background:var(--gold);padding:4px 7px;border-radius:7px}.top-actions .pill{display:none}.content{padding:18px 14px 85px}.hero{padding:22px 19px;border-radius:17px}.hero h1{font-size:25px}.hero:after{font-size:65px}.stats{gap:9px}.stat{padding:13px}.stat .n{font-size:22px}.grid-2{grid-template-columns:1fr}.lesson-layout{grid-template-columns:1fr}.lesson-sidebar{position:static;max-height:none}.lesson-sidebar .module-group{display:none}.lesson-sidebar.open .module-group{display:block}.lesson-sidebar .search{margin-bottom:8px}.alphabet-grid{grid-template-columns:repeat(3,1fr);gap:8px}.letter-card{padding:10px 5px}.letter-card .glyph{font-size:36px}.word-grid{grid-template-columns:repeat(2,1fr)}.exam-grid{grid-template-columns:1fr}.page-title{font-size:24px}.lesson-head h2{font-size:21px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:10;justify-content:space-around;padding:7px 3px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px rgba(20,35,60,.06)}.mobile-nav button{border:0;background:transparent;color:#667085;font-size:9px;display:grid;justify-items:center;gap:2px;padding:4px}.mobile-nav button span{font-size:18px}.mobile-nav button.active{color:var(--navy);font-weight:800}.lesson-actions .btn{flex:1}.hebrew.big{font-size:34px}}
 </style>
+  <link rel="stylesheet" href="platform.css">
 </head>
 <body>
 <div class="app">
@@ -27,7 +28,7 @@
   <button data-view="glossary"><span class="ico">⌕</span> Glossário</button>
   <button data-view="references"><span class="ico">▣</span> Bibliografia</button>
  </nav>
- <div class="side-foot">Curso independente • 48 semanas<br>Seu progresso fica salvo neste navegador.</div>
+ <div class="side-foot">Curso independente • 48 semanas<br>Entre na sua conta para sincronizar o progresso entre dispositivos.</div>
 </aside>
 <main class="main">
  <header class="topbar"><div class="crumb"><span class="mobile-brand"><span>א</span> HEBRAICO BÍBLICO</span><span class="desktop-crumb">PLATAFORMA / <strong id="crumbName">VISÃO GERAL</strong></span></div><div class="top-actions"><span class="pill">✦ Trilha de 48 semanas</span><span class="pill" id="saveStatus">● Progresso local</span></div></header>
@@ -129,7 +130,7 @@ const STORAGE='hebrewBiblicalCourse_v1';
 let state={completed:[],quizCount:0,quizScores:{},lastLesson:1};
 try{const saved=JSON.parse(localStorage.getItem(STORAGE)||'null');if(saved)state={...state,...saved}}catch(e){}
 let currentLesson=1,quizSelection=null,quizChecked=false,examState={};
-function save(){try{localStorage.setItem(STORAGE,JSON.stringify(state));document.getElementById('saveStatus').textContent='● Progresso salvo'}catch(e){document.getElementById('saveStatus').textContent='● Sessão local'}}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(state));document.getElementById('saveStatus').textContent='● Progresso salvo';window.dispatchEvent(new CustomEvent('course:progress-changed'))}catch(e){document.getElementById('saveStatus').textContent='● Sessão local'}}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
 function moduleFor(n){return n<=8?1:n<=20?2:n<=32?3:4}
 function nextLesson(){for(let i=1;i<=48;i++)if(!state.completed.includes(i))return i;return 48}
@@ -155,5 +156,11 @@ function importProgress(ev){const f=ev.target.files[0];if(!f)return;const reader
 function resetProgress(){if(!confirm('Deseja apagar o progresso salvo neste navegador? Esta ação não pode ser desfeita.'))return;state={completed:[],quizCount:0,quizScores:{},lastLesson:1};save();updateDashboard();renderLessonList();toast('Progresso reiniciado.')}
 updateDashboard();renderLessonList();renderAlphabet();renderVocabulary();renderReadings();renderExams();renderGlossary();currentLesson=state.lastLesson||nextLesson();renderLessonPanel();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script src="supabase-config.js"></script>
+<script src="hebrew-assessments.js"></script>
+<script src="course-adapter.js"></script>
+<script src="platform.js"></script>
 </body>
 </html>
